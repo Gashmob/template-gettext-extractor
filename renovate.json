@@ -1,0 +1,31 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended"
+  ],
+  "labels": [
+    "type:dependencies"
+  ],
+  "baseBranchPatterns": [
+    "master"
+  ],
+  "commitBodyTable": true,
+  "commitMessagePrefix": "chore(deps):",
+  "osvVulnerabilityAlerts": true,
+  "packageRules": [
+    {
+      "enabled": false,
+      "matchPackageNames": [
+        "*"
+      ]
+    }
+  ],
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "labels": ["type:dependencies", "severity:high"],
+    "vulnerabilityFixStrategy": "highest"
+  },
+  "nix": {
+    "enabled": true
+  }
+}
