@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Complete mustache extraction [#10](https://github.com/Gashmob/template-gettext-extractor/issues/10)
+
 ### Changed
 
 - Enable renovate security updates [#9](https://github.com/Gashmob/template-gettext-extractor/issues/9)

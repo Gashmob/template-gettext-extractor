@@ -1,0 +1,6 @@
+msgctxt "actions"
+msgid "Cancel"
+msgstr ""
+
+msgid "Maintenance mode"
+msgstr ""

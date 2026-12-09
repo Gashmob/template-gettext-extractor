@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+    <title>{{# dgettext }} general | The Title {{/ dgettext }}</title>
+</head>
+<body>
+<div>
+    <h1>{{# gettext }} Maintenance mode {{/ gettext }}</h1>
+    <p>{{# dgettext }} errors | Network error {{/ dgettext }}</p>
+    <p>{{# dngettext }} errors | One invalid field | {{ count }} invalid fields | {{ count }} {{/ dngettext }}</p>
+    <p>{{# dnpgettext }} errors | menu | One category | {{ count }} categories | {{ count }} {{/ dnpgettext }}</p>
+
+    <button>{{# dpgettext }} errors | actions | Retry {{/ dpgettext }}</button>
+    <button>{{# pgettext }} actions | Cancel {{/ pgettext }}</button>
+</div>
+</body>
+</html>
