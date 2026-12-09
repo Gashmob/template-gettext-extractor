@@ -1,0 +1,17 @@
+msgid "Network error"
+msgstr ""
+
+msgctxt "menu"
+msgid "One category"
+msgid_plural "{{ count }} categories"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "One invalid field"
+msgid_plural "{{ count }} invalid fields"
+msgstr[0] ""
+msgstr[1] ""
+
+msgctxt "actions"
+msgid "Retry"
+msgstr ""

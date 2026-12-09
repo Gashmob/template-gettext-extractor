@@ -40,6 +40,14 @@ pub struct Cli {
         long_help = "If file already exists, it will empty its content before writing in it"
     )]
     pub output_file: String,
+
+    #[arg(
+        long,
+        help = "Filter on gettext domain",
+        long_help = "When input file mixes multiple domain you can specify which domain to extract with this option.\n\
+                     If not provided, only strings without domain will be extracted."
+    )]
+    pub domain: Option<String>,
 }
 
 fn get_styles() -> Styles {
@@ -86,9 +94,20 @@ fn validate(cli: Cli, current_dir: &VfsPath) -> anyhow::Result<Cli> {
         return Err(anyhow::Error::msg("Please provide a valid output file"));
     }
 
+    let domain = if let Some(domain) = cli.domain {
+        let domain = domain.trim().to_string();
+        if domain.is_empty() {
+            return Err(anyhow::Error::msg("Please provide a valid domain"));
+        }
+        Some(domain)
+    } else {
+        None
+    };
+
     Ok(Cli {
         input_files,
         output_file,
+        domain,
     })
 }
 
@@ -127,6 +146,7 @@ mod tests {
                 Cli {
                     input_files: vec!["existing_file".to_string()],
                     output_file: "something".to_string(),
+                    domain: None,
                 },
                 &build_fake_fs()
             )
@@ -140,6 +160,7 @@ mod tests {
             Cli {
                 input_files: vec!["".to_string()],
                 output_file: "something".to_string(),
+                domain: None,
             },
             &build_fake_fs(),
         );
@@ -156,6 +177,7 @@ mod tests {
             Cli {
                 input_files: vec!["non_existing".to_string()],
                 output_file: "something".to_string(),
+                domain: None,
             },
             &build_fake_fs(),
         );
@@ -172,12 +194,30 @@ mod tests {
             Cli {
                 input_files: vec!["existing_file".to_string()],
                 output_file: "".to_string(),
+                domain: None,
             },
             &build_fake_fs(),
         );
         assert_eq!(true, result.is_err());
         assert_str_eq!(
             "Please provide a valid output file",
+            format!("{}", result.unwrap_err())
+        );
+    }
+
+    #[test]
+    fn test_validate_returns_err_when_domain_is_empty() {
+        let result = validate(
+            Cli {
+                input_files: vec!["existing_file".to_string()],
+                output_file: "something".to_string(),
+                domain: Some("".to_string()),
+            },
+            &build_fake_fs(),
+        );
+        assert_eq!(true, result.is_err());
+        assert_str_eq!(
+            "Please provide a valid domain",
             format!("{}", result.unwrap_err())
         );
     }
